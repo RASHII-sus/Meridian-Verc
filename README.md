@@ -1,32 +1,101 @@
-# Meridian vercel website
+# Meridian Web: Vercel
 
-Independent static website. Edit public/ as the authoritative codebase. All pages, styles, scripts and assets are private copies of the current baseline. No shared folders or dependencies on the sibling website or CRM source.
+**The Vercel-hosted website for Meridian, a B2B prospect research service for web agencies, SEO teams and SaaS founders.**
 
-- Build: npm run build (only this project's dist/)
-- Preview: npm run preview — http://127.0.0.1:4181
-- Local inquiry requests target the local Firestore emulator on port 18887, never production. Without the emulator submissions fail safely.
-- Production inquiry endpoint remains the existing meridian-518118 Firestore inbox; the private CRM imports it as before. No credentials are stored here. Both sites intentionally share this backend contract.
-- Existing Firebase canonical URLs are preserved pending an SEO decision.
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-1572B6)
+![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
+![No npm dependencies](https://img.shields.io/badge/npm_dependencies-0-2EA44F)
 
-## Homepage
-- index.html, home.css and home.js are the homepage. The other pages still use studio.css, studio.js, labs.js and service.js.
-- inquiry.js sends the brief to the same Firestore inbox, with the same fields and limits. Outreach method, shortlist and (for calls) batch size have no inbox fields, so they are added as lines at the end of criteria.
-- The 60 examples live in home.js. three.js (r128, MIT) and the fonts (OFL, see fonts-license.txt) are served from public/.
-- holder() in home.js keeps the finder and the company deck in view while scrolling steps through them. It uses position:sticky over a taller track and is off for reduced motion and in list view.
-- Links from other pages can preset the homepage with ?service, ?pilot, ?collection and ?project.
-- library.js, earth.js, globe.js and walk.js belonged to the previous homepage and are no longer loaded.
+**[View the live site](https://meridianlead.vercel.app)**
 
-## Template reference
-reference/templates preserves the older generation inputs. They may predate later direct edits. npm run generate:reference writes only generated-review/, NEVER public/ or dist/. Review and selectively copy changes; do not replace the baseline blindly.
+A static site in plain HTML, CSS and JavaScript, with no framework or npm packages. Visitors can explore example accounts, compare prices and send a project brief.
 
-## Deployment — only after explicit approval
-This checkout is locally linked to the existing solo-575d/meridianleads project. Run npx vercel deploy --prod from THIS directory after building and testing. Do not create a new project. Production custom aliases should be checked after each deployment.
+## Features
 
-The initial separation does not deploy anything. The repository is Meridian-Verc on GitHub. Pushing does not deploy the site. baseline.json records the starting public files.
+- Guided finder that builds a research plan from three answers
+- 60 example accounts to browse
+- Interactive 3D graphics with Three.js
+- Service pages, field guides, searchable questions and pricing
+- Project brief form connected to the Meridian CRM
+- Fonts and libraries served from the site itself on the homepage
 
-## Verification
-Run npm test for build and integration endpoint checks. See TEST-RESULTS.md for the completed local browser checks.
+## Getting started
 
-Public project domain: https://meridianlead.vercel.app (added to the existing release without deploying new code).
+**Requirements:** Node.js. There is nothing to install.
 
-Pricing lives in public/pricing.html; the homepage only shows a summary, so update prices in both. The list at the top of public/reviews.js holds sample testimonials, and the page says so. Replace them with real client reviews and then remove that note.
+```bash
+git clone https://github.com/RASHII-sus/Meridian-Verc.git
+cd Meridian-Verc
+npm run preview
+```
+
+Open <http://127.0.0.1:4181>.
+
+| Command | Purpose |
+|---|---|
+| `npm run preview` | Serve `public/` locally |
+| `npm run build` | Copy the site into `dist/` |
+| `npm test` | Check the build, inquiry endpoint, local links and self-hosted files |
+| `npm run generate:reference` | Rebuild the older templates into `generated-review/` for comparison |
+
+## How inquiries work
+
+```mermaid
+flowchart LR
+    A[Visitor sends a brief] --> B[public/inquiry.js]
+    B --> C[(Firestore inquiries)]
+    C --> D[Meridian CRM]
+```
+
+- Visitors can create an inquiry but cannot read, change or delete one.
+- Each inquiry records which website it came from.
+- Local previews use the Firestore emulator on port `18887`, never the live inbox. Without the emulator, submissions fail safely.
+- This repository contains no private credentials.
+
+The field names and limits are shared with [Meridian-FBase](https://github.com/RASHII-sus/Meridian-FBase) and the private CRM. Change them in all three together.
+
+## Project structure
+
+```text
+public/                The website; edit files here
+scripts/               Build, preview and reference generation
+tests/                 Build and inquiry endpoint checks
+reference/templates/   Older generation inputs, not served
+vercel.json            Hosting configuration
+```
+
+### Homepage
+
+- `index.html`, `home.css` and `home.js` make up the homepage. The 60 examples are in `home.js`.
+- `holder()` in `home.js` keeps the finder and company deck in view while scrolling. It is off for reduced motion and in list view.
+- Links can preset the homepage with `?service`, `?pilot`, `?collection` and `?project`.
+- Outreach method, shortlist and call batch size have no inbox fields, so `inquiry.js` adds them to the end of `criteria`.
+- `library.js`, `earth.js`, `globe.js` and `walk.js` belong to the previous homepage and are no longer loaded.
+
+## Updating content
+
+- **Prices:** update both `public/pricing.html` and the homepage summary.
+- **Testimonials:** `public/reviews.js` holds sample testimonials, and the site labels them as samples. Keep that label until they are replaced with real client reviews.
+- **Templates:** `reference/templates/` may be older than the live pages. Review generated files before copying anything into `public/`.
+
+## Deployment
+
+Pushing to GitHub does not deploy the site. After testing, run this from the repository root:
+
+```bash
+npm run build
+npx vercel deploy --prod
+```
+
+This needs access to the existing `solo-575d/meridianleads` Vercel project. Link to that project instead of creating a new one, and check the custom domains after each deployment.
+
+## Contact
+
+[officialrashid.biz@gmail.com](mailto:officialrashid.biz@gmail.com)
+
+## License
+
+No open-source license is granted. All rights reserved. Three.js is MIT licensed, and the fonts use the SIL Open Font License; see [fonts-license.txt](public/fonts-license.txt).
