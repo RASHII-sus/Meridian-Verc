@@ -8,6 +8,13 @@ Independent static website. Edit public/ as the authoritative codebase. All page
 - Production inquiry endpoint remains the existing meridian-518118 Firestore inbox; the private CRM imports it as before. No credentials are stored here. Both sites intentionally share this backend contract.
 - Existing Firebase canonical URLs are preserved pending an SEO decision.
 
+## Homepage
+- index.html, home.css and home.js are the homepage. The other pages still use studio.css, studio.js, labs.js and service.js.
+- inquiry.js sends the brief to the same Firestore inbox, with the same fields and limits. Outreach method, shortlist and (for calls) batch size have no inbox fields, so they are added as lines at the end of criteria.
+- The 60 examples live in home.js. three.js (r128, MIT) and the fonts (OFL, see fonts-license.txt) are served from public/.
+- Links from other pages can preset the homepage with ?service, ?pilot, ?collection and ?project.
+- library.js, earth.js, globe.js and walk.js belonged to the previous homepage and are no longer loaded.
+
 ## Template reference
 reference/templates preserves the older generation inputs. They may predate later direct edits. npm run generate:reference writes only generated-review/, NEVER public/ or dist/. Review and selectively copy changes; do not replace the baseline blindly.
 
