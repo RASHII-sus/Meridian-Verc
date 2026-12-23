@@ -533,3 +533,5 @@ details p{padding-bottom:16px}
 /* The reviews use more of the screen than other sections */
 .voices .in{width:min(100% - 2*clamp(18px,2.4vw,44px),1900px);max-width:none;padding-inline:0}
 @media(min-width:981px){.voices .intro{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.voices .intro h2{max-width:none}}
+
+.quote footer span{display:block;font-size:14px}.quote footer a{flex:none}

@@ -14,6 +14,7 @@ function criteria(call){
  let t=text('criteria');
  if($('approach').selectedIndex)t+='\nOutreach: '+$('approach').value;
  if(call)t+='\nStart with: '+['3 accounts','15 accounts','40 accounts','Monthly research'][meridian.size()];
+ if(!call&&meridian.size()===3&&$('volume').value)t+='\nEach month: '+$('volume').selectedOptions[0].textContent;
  const names=meridian.picks();
  for(let n=names.length;n;n--){
   const rest=names.length-n,line='\nSimilar to: '+names.slice(0,n).join(', ')+(rest?' and '+rest+' more':'');
@@ -48,7 +49,7 @@ function problem(){
 }
 function clear(){form.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'))}
 function update(){
- const call=$('call').checked;$('when').hidden=!call;$('slot').required=call;
+ const call=$('call').checked;$('volumeRow').hidden=call||meridian.size()!==3;$('when').hidden=!call;$('slot').required=call;
  send.textContent=(preview?'Test: ':'')+(call?'Request a call':'Send brief');
 }
 $('zone').textContent=zone.replaceAll('_',' ')+' time. I’ll confirm by email before anything is booked.';
@@ -58,6 +59,7 @@ $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(t);out.textContent='Copied. Nothing was sent. You can email it to '+EMAIL+'.'}
  catch{out.textContent='Your browser blocked copying. Email '+EMAIL+' instead.'}
 };
+const volume=new URLSearchParams(location.search).get('volume');if([...$('volume').options].some(o=>o.value===volume))$('volume').value=volume;
 $('again').onclick=()=>{receipt.hidden=true;form.hidden=false;$('kind').focus()};
 form.onsubmit=async e=>{
  e.preventDefault();if(busy||$('fax').value)return;

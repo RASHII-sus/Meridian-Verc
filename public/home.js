@@ -172,7 +172,7 @@ let globe;try{globe=globe3d()}catch{globe=globe2d()}
 function drawExample(){
  document.querySelectorAll('[data-tabs]').forEach(t=>t.innerHTML=seg(examples.map(e=>e.tab),st.ex,'i'));
  const e=examples[st.ex];
- $('acct').innerHTML=`<h2>${e.name}</h2><p class="where">${e.where}</p><dl><div><dt>${e.from}</dt><dd><mark>${e.fact}</mark></dd></div><div><dt>What to ask</dt><dd class="ask">${e.ask}</dd></div></dl><p class="note"><a href="${e.src}">Check the source</a>. Example only, not a client.</p>`;
+ $('acct').innerHTML=`<h2>${e.name}</h2><p class="where">${e.where}</p><dl><div><dt>${e.from}</dt><dd><mark>${e.fact}</mark></dd></div><div><dt>What to ask</dt><dd class="ask">${e.ask}</dd></div></dl><p class="note"><a href="${e.src}">Check the source</a>.</p>`;
  drawStage();globe.go();
 }
 const pages=[
@@ -417,7 +417,7 @@ function drawPicks(){
  $('listmore').hidden=n<=4;$('listmore').textContent=morePicks?'Show fewer':`Show all ${n}`;
  $('csv').style.display=$('use').style.display=n?'':'none';$('csv').textContent='Copy as CSV';drawBrief();
 }
-function drawSize(){$('kind').value=st.size;drawBrief()}
+function drawSize(){$('kind').value=st.size;$('volumeRow').hidden=st.size!==3||$('call').checked;drawBrief()}
 const topics=['Start','Research','Delivery'];
 function drawFaq(){
  const q=$('fq').value.trim().toLowerCase();
