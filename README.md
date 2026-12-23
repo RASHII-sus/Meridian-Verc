@@ -12,6 +12,7 @@ Independent static website. Edit public/ as the authoritative codebase. All page
 - index.html, home.css and home.js are the homepage. The other pages still use studio.css, studio.js, labs.js and service.js.
 - inquiry.js sends the brief to the same Firestore inbox, with the same fields and limits. Outreach method, shortlist and (for calls) batch size have no inbox fields, so they are added as lines at the end of criteria.
 - The 60 examples live in home.js. three.js (r128, MIT) and the fonts (OFL, see fonts-license.txt) are served from public/.
+- holder() in home.js keeps the finder and the company deck in view while scrolling steps through them. It uses position:sticky over a taller track and is off for reduced motion and in list view.
 - Links from other pages can preset the homepage with ?service, ?pilot, ?collection and ?project.
 - library.js, earth.js, globe.js and walk.js belonged to the previous homepage and are no longer loaded.
 

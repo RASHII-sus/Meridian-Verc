@@ -626,3 +626,11 @@ select:focus-visible{outline:none;box-shadow:0 0 0 3px #ff993e44;border-color:#d
 }
 @media(max-width:760px){.hero .earthArt .sample{margin-top:36px;transform:none}}
 @media(prefers-reduced-motion:reduce){.hero .earthArt .sample:is(:hover,:focus-visible){transform:none}}
+
+/* Page width: header, content and footer share the same edges on every screen */
+.wrap,header .wrap,header .bar,footer .wrap{width:min(100% - 2*clamp(18px,4vw,72px),max(1680px,82vw))}
+.serviceLayout{grid-template-columns:minmax(200px,20%) minmax(0,1fr);gap:clamp(28px,6%,96px)}
+.serviceContent{max-width:none}
+header .bar .wordmark{gap:.36em;font-size:clamp(28px,2.1vw,34px);letter-spacing:-.05em}
+header .bar .wordmark::before{content:"";width:1.24em;height:1.24em;flex:none;background:url(/mark.svg) center/contain no-repeat}
+@media(max-width:760px){.serviceLayout{grid-template-columns:minmax(0,1fr)}header .bar .wordmark{font-size:23px}}

@@ -255,6 +255,43 @@ function drawStage(){
   ()=>`<div class="card grid"><table><thead><tr><th>Company</th><th>Public signal</th><th>Opening question</th></tr></thead><tbody><tr class="new"><td>${e.name}</td><td data-l="Public signal">${e.fact}</td><td data-l="Opening question">${e.ask}</td></tr>${[70,55,80,62].map(w=>`<tr class="gh" aria-hidden="true"><td><i style="width:${w}%"></i></td><td><i></i><i style="width:${w}%"></i></td><td><i></i><i style="width:${100-w/2}%"></i></td></tr>`).join('')}</tbody></table></div>`
  ][s]();
 }
+/* Holds a section in view while scrolling steps through its content, then lets it go.
+   It is ordinary page scrolling over a sticky box: the track is taller than the box by one stretch per step. */
+function holder({wide,narrow,count,stretch,set}){
+ let track,box,each=0,width=0,quiet=0;
+ const size=new ResizeObserver(()=>box.style.setProperty('--h',box.offsetHeight+'px'));
+ const past=()=>parseFloat(getComputedStyle(box).top)-track.getBoundingClientRect().top;
+ const me={on:false,
+  place(on){
+   const [t,b]=(innerWidth>980?wide:narrow).map(q=>document.querySelector(q));
+   if(track&&(t!==track||!on)){track.classList.remove('track');box.classList.remove('held');size.disconnect()}
+   if(on&&(t!==track||!me.on)){t.classList.add('track');b.classList.add('held');b.style.setProperty('--h',b.offsetHeight+'px')}
+   track=t;box=b;if(on)size.observe(b);me.on=on;
+   if(!each||width!==innerWidth){each=stretch();width=innerWidth} // ignore height changes from a phone's address bar
+   t.style.setProperty('--travel',each*count()+'px');
+  },
+  inside(){const p=me.on?past():-1;return p>=0&&p<=each*count()},
+  update(){if(me.on&&performance.now()>quiet)set(Math.max(0,Math.min(count()-1,Math.floor(past()/each))))},
+  /* After a click, move the page to the matching step. The box is held, so nothing appears to jump */
+  sync(n){
+   if(!me.on)return;const p=past(),held=me.inside();if(!held&&!n)return;
+   if(!held)quiet=performance.now()+900;
+   scrollTo({top:scrollY-p+each*(n+.5),behavior:held?'instant':'smooth'});
+  },
+  top(){scrollBy({top:-past(),behavior:'instant'})}
+ };
+ return me;
+}
+const finderHold=holder({wide:['#finder','#finder .hold'],narrow:['#turn','#scene'],count:()=>4,stretch:()=>Math.round(innerHeight*.42),set:n=>{if(n!==st.fs){st.fs=n;drawFinder('scroll')}}});
+const deckHold=holder({wide:['#research','#research .hold'],narrow:['#deckrun','#deckbox'],count:()=>inSet().length+1,stretch:()=>90,set:n=>browse(n)});
+const listed=()=>st.view==='list'||!!$('find').value.trim();
+
+/* Expands or collapses a list smoothly */
+function grow(el,change){
+ const a=el.offsetHeight;change();const b=el.offsetHeight;if(still||a===b)return;
+ el.animate([{height:a+'px',overflow:'hidden'},{height:b+'px',overflow:'hidden'}],{duration:320,easing:'cubic-bezier(.3,.8,.3,1)'});
+}
+
 /* Service finder */
 const qs3=[
  {k:'svc',label:'You sell',q:'What do you sell?',o:[['Web development','Sites, redesigns, booking flows'],['Local SEO','Local search for multi-site firms'],['B2B SaaS','Software for a specific team'],['Something else','Tell me and I’ll check the niche']]},
@@ -262,8 +299,8 @@ const qs3=[
  {k:'vol',label:'You want',q:'What would help most right now?',o:[['A quick test','See three accounts first'],['One campaign','A focused list to work through'],['A wider list','More accounts, same market'],['A steady supply','New accounts every month']]}
 ];
 const formSvc=['Web development','SEO','B2B SaaS','Other'];
-function message(){
- const e=examples[st.fa.svc]||null,a=st.fa.app;
+function message(f){
+ const e=examples[f.svc]||null,a=f.app;
  if(!e)return `<div class="cap">Your opening question</div><p>I’d write this around your niche. Tell me who you sell to and I’ll check that the evidence is public before quoting.</p>`;
  return [
   `<div class="cap">New email</div><p class="sub">Subject: A question about ${e.topic}</p><p>Hello,<br>I was looking at ${e.topic}. ${e.ask}</p>`,
@@ -275,22 +312,24 @@ let settle=0;
 function drawFinder(move){
  const faces=[...$('cube').children],a=st.fa;
  qs3.forEach((q,i)=>{faces[i].innerHTML=`<h3 tabindex="-1">${q.q}</h3><div class="ans">${q.o.map(([t,d],j)=>`<button type="button" data-a="${i}-${j}" aria-pressed="${a[q.k]===j}"><strong>${t}</strong><span>${d}</span></button>`).join('')}</div>${i?'<button class="back" type="button" data-f="'+(i-1)+'">Back</button>':''}`});
- const e=examples[a.svc],z=sizes[a.vol||0];
- faces[3].innerHTML=a.vol===undefined?'':`<h3 tabindex="-1">Here’s what you’d get</h3><div class="plan"><div class="msg">${message()}</div><dl><div><dt>Start with</dt><dd class="big">${z.n}</dd><dd>${z.cost}${a.vol===3?' after we agree the volume':''}</dd></div><div><dt>I’d look for</dt><dd>${['Offers that may get lost in the booking journey','Branches with their own location pages','Listings that point to a task you solve','Public evidence that fits your niche'][a.svc]}</dd></div>${e?`<div><dt>Example company</dt><dd>${e.name}, ${e.city}</dd></div><div><dt>Read more</dt><dd><a href="/${['web-development','seo','saas'][a.svc]}.html">${e.tab} research</a></dd></div>`:''}</dl></div><div class="acts"><button class="btn" type="button" data-use>Use this plan</button><button class="back" type="button" data-f="0">Change my answers</button></div>`;
+ /* Until all three are answered, the result shows an example */
+ const ready=qs3.every(q=>a[q.k]!==undefined);
+ {const a={svc:0,app:0,vol:0,...st.fa},e=examples[a.svc],z=sizes[a.vol];
+ faces[3].innerHTML=`<h3 tabindex="-1">${ready?'Here’s what you’d get':'An example plan'}</h3><div class="plan"><div class="msg">${message(a)}</div><dl><div><dt>Start with</dt><dd class="big">${z.n}</dd><dd>${z.cost}${a.vol===3?' after we agree the volume':''}</dd></div><div><dt>I’d look for</dt><dd>${['Offers that may get lost in the booking journey','Branches with their own location pages','Listings that point to a task you solve','Public evidence that fits your niche'][a.svc]}</dd></div>${e?`<div><dt>Example company</dt><dd>${e.name}, ${e.city}</dd></div><div><dt>Read more</dt><dd><a href="/${['web-development','seo','saas'][a.svc]}.html">${e.tab} research</a></dd></div>`:''}</dl></div><div class="acts">${ready?'<button class="btn" type="button" data-use>Use this plan</button><button class="back" type="button" data-f="0">Change my answers</button>':`<button class="btn" type="button" data-f="${qs3.findIndex(q=>a[q.k]===undefined)}">Answer to make it yours</button>`}</div>`}
  faces.forEach((f,i)=>f.inert=i!==st.fs);
  $('sofar').innerHTML=qs3.map((q,i)=>{const n=a[q.k];return `<li class="${n===undefined?'':'done'}"><button type="button" data-f="${i}" ${n===undefined&&i>st.fs?'disabled':''}><span>${q.label}</span><strong>${n===undefined?'':q.o[n][0]}</strong><i></i></button></li>`}).join('');
  {const c=$('cube');if(c.classList.contains('flat')&&move){c.classList.add('snap');c.classList.remove('flat');void c.offsetWidth;c.classList.remove('snap')}c.style.setProperty('--turn',st.fs);fit();clearTimeout(settle);settle=setTimeout(()=>{c.classList.add('snap','flat');void c.offsetWidth;c.classList.remove('snap')},move&&!calm?1000:0)}
- if(move)faces[st.fs].querySelector('h3')?.focus({preventScroll:true});
+ if(move===true)faces[st.fs].querySelector('h3')?.focus({preventScroll:true});
 }
 function fit(){
  const w=$('scene').clientWidth,cube=$('cube'),f=cube.children[st.fs];$('scene').style.setProperty('--w',w+'px');
- cube.style.height='0px';const h=Math.max(w>560?500:440,f.scrollHeight);cube.style.height=h+'px';
+ cube.style.height='0px';const tall=finderHold.on?Math.max(...[...cube.children].map(x=>x.scrollHeight)):f.scrollHeight,h=Math.max(w>560?500:440,tall);cube.style.height=h+'px';
 }
 let lastW=0;const boxed=new ResizeObserver(()=>{const w=$('scene').clientWidth;if(w!==lastW){lastW=w;fit()}});boxed.observe($('scene'));
 document.fonts?.ready.then(fit);
 function answer(i,j){
  st.fa[qs3[i].k]=j;if(i===0&&j<3){if(j!==st.ex)choose(j);st.set=Object.keys(sets)[j];st.open=false;$('find').value='';drawRows()}
- const next=qs3.findIndex(q=>st.fa[q.k]===undefined);st.fs=next<0?3:next;drawFinder(true);
+ const next=qs3.findIndex(q=>st.fa[q.k]===undefined);st.fs=next<0?3:next;drawFinder(true);finderHold.sync(st.fs);
 }
 function usePlan(){
  const a=st.fa;st.plan=true;st.size=a.vol;$('service').value=formSvc[a.svc];$('approach').value=qs3[1].o[a.app][0];
@@ -300,8 +339,9 @@ const drawCta=()=>$('cta').textContent=st.plan?'Send my plan':'Start a brief';
 
 /* The account story advances as you scroll, where the screen has room */
 const story=$('about');let pinned=false;
-function pin(){pinned=!calm&&innerWidth>980&&innerHeight>=780;story.classList.toggle('pin',pinned);onScroll()}
+function pin(){pinned=!calm&&innerWidth>980&&innerHeight>=780;story.classList.toggle('pin',pinned);finderHold.place(!calm);deckHold.place(!calm&&!listed());fit();onScroll()}
 function onScroll(){
+ finderHold.update();deckHold.update();
  if(!pinned)return;const b=story.getBoundingClientRect();if(b.top>innerHeight||b.bottom<0)return;
  const p=Math.max(0,Math.min(1,-b.top/(b.height-innerHeight)));$('gauge').style.setProperty('--p',p);
  const n=Math.min(3,Math.floor(p*4));if(n!==st.step)setStep(n);
@@ -325,10 +365,10 @@ function drawRows(){
  const q=$('find').value.trim().toLowerCase(),names=Object.keys(sets);
  $('sets').innerHTML=seg(names,q?-1:names.indexOf(st.set),'s');
  const hit=q?all.filter(r=>[r.name,r.sig,r.act,r.set].join(' ').toLowerCase().includes(q)):all.filter(r=>r.set===st.set);
- $('rows').innerHTML=(q||st.open?hit:hit.slice(0,6)).map(r=>{const i=all.indexOf(r),on=st.picks.includes(i);
+ $('rows').innerHTML=(st.open?hit:hit.slice(0,8)).map(r=>{const i=all.indexOf(r),on=st.picks.includes(i);
   return `<li class="${on?'on':''}"><div class="row"><input type="checkbox" id="p${i}" data-p="${i}" ${on?'checked':''}><label for="p${i}">${r.name}<span>${r.sig}</span></label><span class="do">${r.act}</span><a href="${r.src}" aria-label="Source for ${r.name}">Source</a></div></li>`}).join('')
   ||'<li class="empty">No examples match. Try a city, a company or a signal such as “parking”.</li>';
- const many=!q&&hit.length>6;$('more').style.display=many?'':'none';$('more').textContent=st.open?'Show fewer':`Show all ${hit.length}`;
+ const many=hit.length>8;$('more').style.display=many?'':'none';$('more').textContent=st.open?'Show fewer':`Show all ${hit.length}`;
  drawDeck();drawView();
 }
 /* Company deck: swipe, buttons or arrow keys */
@@ -348,20 +388,26 @@ function deckEnd(){
  if(end&&!$('deck').querySelector('.done-card')){const c=document.createElement('div');c.className='done-card';const k=l.filter(r=>st.picks.includes(all.indexOf(r))).length;
   c.innerHTML=`<h3>${k?`You kept ${k} of ${l.length}`:'None of these fit?'}</h3><p>${k?'That tells me a lot about your ideal client.':'That’s useful too. Tell me what was missing in your brief.'}</p><div class="acts" style="margin:0"><a class="btn" href="#brief">Add to my brief</a>${next?`<button class="btn quiet" type="button" data-s="${names.indexOf(next)}">See ${next}</button>`:''}</div>`;$('deck').prepend(c)}
 }
+/* Scrolling moves through the cards without judging them */
+function browse(n){
+ const d=n-at();if(!d)return;if(d===1)return judge(null);
+ st.seen[st.set]=n;drawDeck();
+ if(d===-1&&!still)$('deck').querySelector('.co')?.animate([{transform:'translate3d(0,-60%,40px) rotate(-4deg)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'ease-out'});
+}
 function judge(keep){
  const el=$('deck').querySelector('.co:not([inert])');if(!el)return;const i=+el.dataset.r;
  el.inert=true;el.classList.add('drag');
  if(keep&&!st.picks.includes(i))st.picks.push(i);
  st.seen[st.set]=at()+1;
  const a=el.getBoundingClientRect(),b=$('count').getBoundingClientRect(),near=keep&&b.top>60&&b.bottom<innerHeight,from=getComputedStyle(el).transform;
- el.querySelector(keep?'.yes':'.no').style.opacity=1;
- const to=near?`translate3d(${b.left+b.width/2-a.left-a.width/2}px,${b.top-a.top-a.height/2}px,0) rotateY(200deg) rotate(8deg) scale(.07)`:`translate3d(${keep?115:-115}%,-30px,60px) rotateY(${keep?50:-50}deg) rotate(${keep?14:-14}deg)`;
+ if(keep!==null)el.querySelector(keep?'.yes':'.no').style.opacity=1;
+ const to=near?`translate3d(${b.left+b.width/2-a.left-a.width/2}px,${b.top-a.top-a.height/2}px,0) rotateY(200deg) rotate(8deg) scale(.07)`:keep===null?'translate3d(0,-60%,40px) rotate(-4deg)':`translate3d(${keep?115:-115}%,-30px,60px) rotateY(${keep?50:-50}deg) rotate(${keep?14:-14}deg)`;
  const done=()=>{el.remove();drawPicks();if(keep&&near&&!still)bump(document.querySelector('.short'))};
- if(still)done();else{el.style.zIndex=12;el.animate([{transform:from==='none'?'translate3d(0,0,0)':from,opacity:1},{transform:to,opacity:near?1:0}],{duration:near?620:420,easing:'cubic-bezier(.45,0,.4,1)',fill:'forwards'}).onfinish=done}
+ if(still)done();else{el.style.zIndex=12;el.animate([{transform:from==='none'?'translate3d(0,0,0)':from,opacity:1},{transform:to,opacity:near?1:0}],{duration:near?620:keep===null?300:420,easing:'cubic-bezier(.45,0,.4,1)',fill:'forwards'}).onfinish=done}
  [...$('deck').querySelectorAll('.co')].filter(x=>x!==el&&x.dataset.r!==undefined&&+x.dataset.r>i).forEach((x,d)=>{x.style.setProperty('--d',d);x.inert=d>0});
  const nx=inSet()[at()+2];if(nx){const c=card(nx,3);$('deck').append(c);void c.offsetWidth;c.style.setProperty('--d',2)}
  const L=$('rows').querySelector(`[data-p="${i}"]`);if(L&&keep){L.checked=true;L.closest('li').classList.add('on')}
- deckEnd();
+ deckEnd();if(keep!==null)deckHold.sync(at());
 }
 function bump(x){x.classList.remove('bump');void x.offsetWidth;x.classList.add('bump')}
 function swipe(el){
@@ -372,11 +418,12 @@ function swipe(el){
  el.onpointercancel=()=>{p=null;el.classList.remove('drag');set(0)};
 }
 function drawView(){
- const list=st.view==='list'||!!$('find').value.trim();$('deckbox').hidden=list;$('rows').hidden=!list;if(!list)$('more').style.display='none';
+ const list=listed(),change=!calm&&deckHold.on===list,held=change&&(list?deckHold.inside():$('research').getBoundingClientRect().top<0);$('deckbox').hidden=list;$('rows').hidden=!list;if(!list)$('more').style.display='none';
  $('view').textContent=list?'See as cards':'See as a list';
+ if(change){deckHold.place(!list);if(held)list?$('research').scrollIntoView({behavior:'instant'}):deckHold.sync(at())}
 }
 $('yes').onclick=()=>judge(true);$('no').onclick=()=>judge(false);
-$('undo').onclick=()=>{const n=at();if(!n)return;const i=all.indexOf(inSet()[n-1]);st.seen[st.set]=n-1;st.picks=st.picks.filter(x=>x!==i);drawRows();drawPicks()};
+$('undo').onclick=()=>{const n=at();if(!n)return;const i=all.indexOf(inSet()[n-1]);st.seen[st.set]=n-1;st.picks=st.picks.filter(x=>x!==i);drawRows();drawPicks();deckHold.sync(at())};
 $('deck').onkeydown=e=>{if(e.target!==$('deck'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();judge(e.key==='ArrowRight')}};
 $('view').onclick=()=>{const cards=st.view==='list'||$('find').value;st.view=cards?'deck':'list';$('find').value='';drawRows()};
 
@@ -384,10 +431,12 @@ $('view').onclick=()=>{const cards=st.view==='list'||$('find').value;st.view=car
 const tips=[['Independent hotels in London','a direct booking offer on their own site. No chain hotels'],['Multi-location dental clinics in Australia','a separate page for each clinic location'],['US software companies hiring customer success leads','a recent role that mentions onboarding. No closed positions']];
 function drawTips(){const t=tips[formSvc.indexOf($('service').value)];[['tip1','market'],['tip2','criteria']].forEach(([b,f],i)=>{const x=$(b);x.hidden=!t||!!$(f).value.trim();x.textContent=t?`Use “${t[i]}”`:'';x.onclick=()=>{$(f).value=t[i];drawTips();drawBrief();$(f).focus()}})}
 
+let morePicks=false,moreQs=false;
 function drawPicks(){
- const n=st.picks.length;
+ const n=st.picks.length,recent=[...st.picks].reverse();
  $('count').textContent=n?`${n} on your shortlist`:'Your shortlist';
- $('list').innerHTML=st.picks.map(i=>`<li>${all[i].name}<button type="button" data-x="${i}" aria-label="Remove ${all[i].name}">×</button></li>`).join('')+Array.from({length:Math.max(0,3-n)},(_,i)=>`<li class="slot">${!n&&!i?'Companies you keep appear here':''}</li>`).join('');
+ $('list').innerHTML=(morePicks?recent:recent.slice(0,4)).map(i=>`<li>${all[i].name}<button type="button" data-x="${i}" aria-label="Remove ${all[i].name}">×</button></li>`).join('')+Array.from({length:Math.max(0,3-n)},(_,i)=>`<li class="slot">${!n&&!i?'Companies you keep appear here':''}</li>`).join('');
+ $('listmore').hidden=n<=4;$('listmore').textContent=morePicks?'Show fewer':`Show all ${n}`;
  $('csv').style.display=$('use').style.display=n?'':'none';$('csv').textContent='Copy as CSV';drawBrief();
 }
 $('wall').innerHTML=Array.from({length:40},(_,i)=>`<i style="--n:${i}"></i>`).join('');
@@ -400,7 +449,9 @@ const topics=['Start','Research','Pricing','Delivery'];
 function drawFaq(){
  const q=$('fq').value.trim().toLowerCase();
  $('topics').innerHTML=seg(['Getting started',...topics.slice(1)],q?-1:topics.indexOf(st.topic),'t');
- $('qs').innerHTML=faqs.filter(f=>q?(f[1]+f[2]).toLowerCase().includes(q):f[0]===st.topic).map((f,i)=>`<details ${!i?'open':''}><summary>${f[1]}</summary><p>${f[2]}</p></details>`).join('')||'<p>No questions match. Email me and I’ll answer it directly.</p>';
+ const hit=faqs.filter(f=>q?(f[1]+f[2]).toLowerCase().includes(q):f[0]===st.topic);
+ $('qmore').hidden=hit.length<=6;$('qmore').textContent=moreQs?'Show fewer':`Show all ${hit.length}`;
+ $('qs').innerHTML=(moreQs?hit:hit.slice(0,6)).map((f,i)=>`<details name="faq" ${!i?'open':''}><summary>${f[1]}</summary><p>${f[2]}</p></details>`).join('')||'<p>No questions match. Email me and I’ll answer it directly.</p>';
 }
 function drawBrief(){
  const v=(id,none)=>{const t=$(id).value.trim();return t?`<b>${esc(t)}</b>`:`<b class="no">${none}</b>`};
@@ -413,18 +464,20 @@ addEventListener('click',async e=>{
  if(d.i){choose(+d.i);focus(box,`[data-i="${d.i}"]`)}
  if(d.n){if(pinned){const b=story.getBoundingClientRect();scrollTo({top:scrollY+b.top+(b.height-innerHeight)*(+d.n+.5)/4})}else setStep(+d.n);focus($('steps'),`[data-n="${d.n}"]`)}
  if(d.a)answer(...d.a.split('-').map(Number));
- if(d.f){st.fs=+d.f;drawFinder(true)}
+ if(d.f){st.fs=+d.f;drawFinder(true);finderHold.sync(st.fs)}
  if('use' in d)usePlan();
- if(d.s){st.set=Object.keys(sets)[d.s];st.open=false;if(at()>=inSet().length)st.seen[st.set]=0;$('find').value='';drawRows();if(box)focus(box,`[data-s="${d.s}"]`);else $('deck').focus({preventScroll:true})}
- if(d.t){st.topic=topics[d.t];$('fq').value='';drawFaq();focus(box,`[data-t="${d.t}"]`)}
+ if(d.s){st.set=Object.keys(sets)[d.s];st.open=false;if(deckHold.on||at()>=inSet().length)st.seen[st.set]=0;$('find').value='';drawRows();deckHold.sync(at());if(box)focus(box,`[data-s="${d.s}"]`);else $('deck').focus({preventScroll:true})}
+ if(d.t){st.topic=topics[d.t];$('fq').value='';moreQs=false;drawFaq();focus(box,`[data-t="${d.t}"]`)}
  if(d.z){st.size=+d.z;drawSize();focus(box,`[data-z="${d.z}"]`)}
  if(d.size){st.size=0;drawSize()}
  if(d.x){st.picks=st.picks.filter(x=>x!==+d.x);drawRows();drawPicks()}
  if('copy' in d)copy(examples[st.ex].ask,b);
 });
 async function copy(t,b){try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy was blocked'}}
-$('find').oninput=drawRows;$('fq').oninput=drawFaq;
-$('more').onclick=()=>{st.open=!st.open;drawRows()};
+$('find').oninput=()=>{st.open=false;drawRows()};$('fq').oninput=()=>{moreQs=false;drawFaq()};
+$('qmore').onclick=()=>{moreQs=!moreQs;grow($('qs'),drawFaq)};
+$('listmore').onclick=()=>{morePicks=!morePicks;grow($('list'),drawPicks)};
+$('more').onclick=()=>{st.open=!st.open;grow($('rows'),drawRows);if(!st.open&&$('rows').getBoundingClientRect().top<0)$('research').scrollIntoView()};
 $('rows').onchange=e=>{const i=+e.target.dataset.p;st.picks=e.target.checked?[...st.picks,i]:st.picks.filter(x=>x!==i);e.target.closest('li').classList.toggle('on',e.target.checked);if(e.target.checked)fly(e.target);drawPicks()};
 $('csv').onclick=()=>{const c=v=>`"${v.replace(/"/g,'""')}"`;copy([['Company','Public signal','What to investigate','Source'],...st.picks.map(i=>[all[i].name,all[i].sig,all[i].act,all[i].src])].map(r=>r.map(c).join(',')).join('\r\n'),$('csv'))};
 $('kind').onchange=()=>{st.size=+$('kind').value;drawSize()};
