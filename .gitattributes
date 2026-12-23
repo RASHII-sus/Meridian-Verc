@@ -1,0 +1,5 @@
+# Third-party library, served locally instead of from a CDN
+public/three.js linguist-vendored
+
+# Older generation inputs, kept for reference and not served by the site
+reference/** linguist-documentation
