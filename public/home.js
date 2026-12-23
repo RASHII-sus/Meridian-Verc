@@ -10,70 +10,8 @@ const examples=[
  {tab:'B2B SaaS',name:'Marble',where:'New York, US',src:YC,from:'On Y Combinator',fact:'The listing describes restaurant inventory software.',angle:'Kitchen staff training is a possible angle. I’d check current roles before treating hiring as a signal.',ask:'How do new kitchen teams learn the inventory workflow during a busy service?'}
 ];
 
-// name | signal | what to investigate | source
-const sets={
-'UK hotels':`rathbonehotel.co.uk|Direct-only rate, London|Compare direct rate against standard checkout|https://www.rathbonehotel.co.uk/the-rathbone-rate/
-centralparkcollection.co.uk|Choice of booking benefit, London|Check benefit choice survives date changes|https://centralparkcollection.co.uk/offers/book-direct-benefits/
-theacademyhotel.co.uk|Accommodation benefits, London|Test room-to-rate navigation|https://www.theacademyhotel.co.uk/pages/accommodation.html
-theclermont.co.uk|Ticket incentive, London|Trace ticket eligibility to checkout|https://www.theclermont.co.uk/book-direct-benefits/
-landmarklondon.co.uk|Membership prompt, London|Compare member and guest journeys|https://www.landmarklondon.co.uk/why-book-direct/
-mandeville.co.uk|Direct offer, London|Check offer deep links|https://www.mandeville.co.uk/offers/book-direct/51-10/
-oliverplazahotel.co.uk|Homepage promotion, London|Test mobile availability picker|https://www.oliverplazahotel.co.uk/
-middletonsyork.co.uk|Room selection, York|Measure clicks from bedroom to booking|https://www.middletonsyork.co.uk/rooms-suites/bedrooms
-hotelclementine.co.uk|Offer page, York|Check promotion expiry messaging|https://www.hotelclementine.co.uk/offers/
-yorkminsterhotel.co.uk|Parking incentive, York|Review parking terms on mobile|https://www.yorkminsterhotel.co.uk/
-judgeslodgingyork.co.uk|Exclusive rates, York|Check rate labels across devices|https://www.judgeslodgingyork.co.uk/?page_id=1274
-marketstreethotel.co.uk|Booking perks, Edinburgh|Compare incentives on room cards|https://www.marketstreethotel.co.uk/
-haymarket-hotel.co.uk|Benefit landing page, Edinburgh|Audit path back to date selection|https://www.haymarket-hotel.co.uk/offers/book-direct-benefits
-scotsmanhotel.co.uk|Online booking, Edinburgh|Test return from external booking engine|https://scotsmanhotel.co.uk/
-themurrayfieldhotel.co.uk|Reasons to book, Edinburgh|Check CTA placement after benefits|https://themurrayfieldhotel.co.uk/
-placehotels.co.uk|Discount offer, Edinburgh|Verify discount in price summary|https://www.placehotels.co.uk/the-place
-parliamenthouse-hotel.co.uk|Best rate message, Edinburgh|Check rate comparison visibility|https://parliamenthouse-hotel.co.uk/
-haringtonshotel.co.uk|Breakfast incentive, Bath|Test breakfast inclusion in confirmation|https://haringtonshotel.co.uk/
-themidlandhotel.co.uk|Dining discount, Manchester|Review dining terms before payment|https://www.themidlandhotel.co.uk/rooms
-fortysevenmanchester.co.uk|Rate guarantee, Manchester|Check guarantee wording across rates|https://www.fortysevenmanchester.co.uk/`,
-'Australian clinics':`sydneyimplantinstitute.com.au|Implant location page, Sydney|Check Sydney CBD location links|https://sydneyimplantinstitute.com.au/locations/nsw/sydney/
-careimplants.com.au|Specialist positioning, Sydney|Compare specialist and consultation queries|https://careimplants.com.au/
-sydneyperio.com.au|Periodontics practice, Sydney|Map referral search intent|https://sydneyperio.com.au/
-dbimplantcentre.com.au|Implant clinic page, Sydney|Audit local business details|https://dbimplantcentre.com.au/sydney-location/
-fixedteethaustralia.com.au|Full-mouth service, Sydney|Check clinic vs treatment canonical URLs|https://fixedteethaustralia.com.au/clinic-location/sydney/
-macquariestreetdental.com.au|Implant service page, Sydney|Review local service title|https://www.macquariestreetdental.com.au/dental-implants
-aboutsmiles.com.au|Multi-clinic service, Sydney|Map branches to service pages|https://aboutsmiles.com.au/services/dental-implants/
-sydneyimplantstudio.com.au|Multiple teeth topic, Sydney|Check single vs multiple intent|https://sydneyimplantstudio.com.au/
-sydneylifelongdental.com.au|Implant dentistry page, Sydney|Review clinician profile links|https://sydneylifelongdental.com.au/dental-implants/
-sdai.com.au|CBD implant clinic, Sydney|Compare CBD and city search results|https://www.sdai.com.au/
-accentdental.com.au|Single and multiple implant options, Perth|Check topic overlap|https://accentdental.com.au/dental-implants
-miadentalcentre.com.au|Implant pricing guide, Perth|Review price page freshness|https://www.miadentalcentre.com.au/dental-implant-cost-perth/
-dentalosogentle.com.au|Implant clinic with two locations, Perth|Inspect branch navigation|https://dentalosogentle.com.au/services/dental-implants/
-perthprimedental.com.au|Implants among general services, Perth|Compare homepage and service intent|https://perthprimedental.com.au/
-belmontdental.com.au|Implant price page, Perth|Check local price snippets|https://www.belmontdental.com.au/dental-implants-perth/
-bentleyplazadental.com.au|Implant cost and options, Perth|Review cost FAQ structure|https://www.bentleyplazadental.com.au/dental-implants-perth-cost
-perthdentalimplantcentre.com.au|Applecross implant clinic, Perth|Compare suburb and Perth terms|https://www.perthdentalimplantcentre.com.au/
-perthcitydental.com.au|Implant service page, Perth|Check city service breadcrumbs|https://www.perthcitydental.com.au/service/dental-implants/
-dentalimplants-perth.com.au|Implant process guide, Perth|Map process guide to consultation page|https://www.dentalimplants-perth.com.au/process
-mindariequinnsdental.com.au|Implant price positioning, Perth|Review suburb and pricing intent|https://www.mindariequinnsdental.com.au/dental-implants-perth/`,
-'US SaaS':`Marble|Restaurant inventory|Kitchen workflow training|${YC}
-Auctor|Software implementation|Implementation playbooks|${YC}
-Ryvn|Deployment tooling|Developer onboarding labs|${YC}
-PointOne|Automated time entry|Time capture adoption|${YC}
-Greenboard|Financial compliance|Reviewer onboarding|${YC}
-Trayd|Construction payroll|Field team setup|${YC}
-Converge|Advertising automation|Campaign handoff training|${YC}
-Clearest Health|Revenue recovery|Claim review onboarding|${YC}
-Concourse|Enterprise finance|Analyst enablement|${YC}
-Haven|Property management|Property setup guides|${YC}
-Orchid|Health records|Practice onboarding|${YC}
-Tennr|Healthcare administration|Referral workflow guides|${YC}
-Metal|Proprietary data|Data source setup|${YC}
-Clad|Utility project billing|Project handoff training|${YC}
-Hadrius|Financial compliance|Policy rollout training|${YC}
-Chariot|Donor infrastructure|Partner activation|${YC}
-Arpari|Treasury management|Bank connection guides|${YC}
-Cinder|Content moderation|Reviewer consistency|${YC}
-Coast|Product demos|Sales demo certification|${YC}
-Stardex|Recruiting CRM|Recruiter ramp time|${YC}`};
-const all=Object.entries(sets).flatMap(([set,t])=>t.split('\n').map(l=>{const [name,sig,act,src]=l.split('|');return {set,name,sig,act,src}}));
-
+/* Companies, facts and suggestions live in prospects.js */
+const all=prospects,sets=[...new Set(all.map(r=>r.set))];
 
 const extra=[
  {at:[-.14,51.52],city:'London',url:'rathbonehotel.co.uk',who:'Independent hotels in London',want:'Direct booking offers, with the offer page and a mobile booking question.',not:'Chain hotels.'},
@@ -85,16 +23,15 @@ examples.forEach((e,i)=>Object.assign(e,extra[i]));
 
 const steps=[['You send a brief','One market, one signal, who to leave out'],['I find the evidence','A public page that supports the match'],['I write the question','Specific enough to start a conversation'],['You get the row','Laid out to match your CRM columns']];
 
-const pilot='$5 per account, in USD. Agreed targeting and exclusions, public sources, fit notes and an opening question for every account, delivered as a spreadsheet.';
 const sizes=[
- {n:'3 accounts',c:3,cost:'Free',kind:'3 accounts, free',incl:'Source links and fit notes for three accounts, with one example opening question. Check the fit before you commit.',go:'Request samples'},
- {n:'15 accounts',c:15,cost:'$75',kind:'15 accounts, $75',incl:pilot,go:'Discuss 15 accounts'},
- {n:'40 accounts',c:40,cost:'$200',kind:'40 accounts, $200',incl:pilot,go:'Discuss 40 accounts'},
- {n:'Every month',c:40,cost:'Quoted',kind:'Monthly research',incl:'Everything in a pilot, at a volume and schedule that suit you. Previous picks are excluded, columns match your CRM and we review the targeting after each batch.',go:'Get a monthly quote'}
+ {n:'3 accounts',c:3,cost:'Free',kind:'3 accounts, free'},
+ {n:'15 accounts',c:15,cost:'$75',kind:'15 accounts, $75'},
+ {n:'40 accounts',c:40,cost:'$200',kind:'40 accounts, $200'},
+ {n:'Every month',c:40,cost:'Quoted',kind:'Monthly research'}
 ];
 
 const faqs=[
-['Start','What comes with the free sample?','I’ll review your target market first. If there’s a fit, I’ll prepare three example accounts with source links, fit notes and one sample opening question.'],
+['Start','What comes with the 3 free accounts?','I’ll review your target market first. If there’s a fit, I’ll prepare three example accounts with source links, fit notes and one sample opening question.'],
 ['Start','What do you need from me?','Describe your offer, one market, a must-have signal and any exclusions. One example of an ideal customer helps.'],
 ['Start','Can we discuss the brief on a call?','Yes. Tick the call option in the brief and suggest a time. I’ll confirm by email.'],
 ['Start','Can you research another niche?','Choose Other in the brief and explain who you sell to. I’ll check whether the evidence is available before quoting.'],
@@ -103,9 +40,6 @@ const faqs=[
 ['Research','Are the sample businesses your clients?','No. They illustrate the method. A public signal alone tells us little about budget or willingness to buy.'],
 ['Research','Do you verify email addresses?','The standard package covers companies. We can agree on contact research separately. I flag unconfirmed details and never promise delivery.'],
 ['Research','Can you exclude existing customers?','Yes. Once we agree on a project, we can arrange a domain-only exclusion list. Keep private CRM exports out of the form.'],
-['Pricing','How much does each account cost?','Both fixed pilots work out to $5 per account in USD. Monthly batches are quoted separately.'],
-['Pricing','When do I pay?','Submitting a brief is free. We agree on scope, timing and payment terms in writing before paid work begins.'],
-['Pricing','What if an account misses the brief?','Send the row and the criterion it misses. We’ll check it against the agreed scope and resolve corrections under the project terms.'],
 ['Delivery','How quickly can I get a list?','Timing depends on the market and how specific the criteria are. I confirm a delivery date after reviewing the brief.'],
 ['Delivery','Can I use the file in my CRM?','Yes. Tell me your column names before work begins so we can agree on the spreadsheet layout.'],
 ['Delivery','Can I export the examples?','Yes. Keep the ones you want and copy your shortlist as CSV. Only examples you add to a submitted brief are shared.'],
@@ -257,7 +191,7 @@ function drawStage(){
 }
 /* Holds a section in view while scrolling steps through its content, then lets it go.
    It is ordinary page scrolling over a sticky box: the track is taller than the box by one stretch per step. */
-function holder({wide,narrow,count,stretch,set}){
+function holder({wide,narrow,count,stretch,set,flow,rest=.5}){
  let track,box,each=0,width=0,quiet=0;
  const size=new ResizeObserver(()=>box.style.setProperty('--h',box.offsetHeight+'px'));
  const past=()=>parseFloat(getComputedStyle(box).top)-track.getBoundingClientRect().top;
@@ -271,20 +205,21 @@ function holder({wide,narrow,count,stretch,set}){
    t.style.setProperty('--travel',each*count()+'px');
   },
   inside(){const p=me.on?past():-1;return p>=0&&p<=each*count()},
-  update(){if(me.on&&performance.now()>quiet)set(Math.max(0,Math.min(count()-1,Math.floor(past()/each))))},
+  update(){if(me.on&&flow)return flow(Math.max(0,past()/each));if(me.on&&performance.now()>quiet)set(Math.max(0,Math.min(count()-1,Math.floor(past()/each))))},
   /* After a click, move the page to the matching step. The box is held, so nothing appears to jump */
   sync(n){
    if(!me.on)return;const p=past(),held=me.inside();if(!held&&!n)return;
    if(!held)quiet=performance.now()+900;
-   scrollTo({top:scrollY-p+each*(n+.5),behavior:held?'instant':'smooth'});
+   scrollTo({top:scrollY-p+each*(n+rest),behavior:held?'instant':'smooth'});
   },
   top(){scrollBy({top:-past(),behavior:'instant'})}
  };
  return me;
 }
 const finderHold=holder({wide:['#finder','#finder .hold'],narrow:['#turn','#scene'],count:()=>4,stretch:()=>Math.round(innerHeight*.42),set:n=>{if(n!==st.fs){st.fs=n;drawFinder('scroll')}}});
-const deckHold=holder({wide:['#research','#research .hold'],narrow:['#deckrun','#deckbox'],count:()=>inSet().length+1,stretch:()=>90,set:n=>browse(n)});
+const deckHold=holder({wide:['#research','#research .hold'],narrow:['#deckrun','#deckbox'],count:()=>featured().length+1,stretch:()=>innerWidth>980?240:200,flow:t=>glide(t),rest:.12});
 const listed=()=>st.view==='list'||!!$('find').value.trim();
+const clearFilters=()=>{$('find').value='';st.place=st.signal='';st.trait=''};
 
 /* Expands or collapses a list smoothly */
 function grow(el,change){
@@ -308,29 +243,44 @@ function message(f){
   `<div class="cap">LinkedIn message</div><p>I came across ${e.topic}. ${e.ask}</p>`,
   `<div class="cap">Your opening question</div><p>${e.ask}</p>`][a];
 }
-let settle=0;
+/* One research plan that stays in view. Each answer changes only the part it controls */
+const maker=[...$('draft').children].slice(1);
+$('ask').innerHTML=qs3.map((q,i)=>`<div class="pane"><p class="count">Question ${i+1} of 3</p><h3 tabindex="-1">${q.q}</h3><div class="ans">${q.o.map(([t,d],n)=>`<button type="button" data-a="${i}-${n}"><strong>${t}</strong><span>${d}</span></button>`).join('')}</div></div>`).join('')+'<div class="pane end"><h3 tabindex="-1"></h3><p></p><div class="acts"></div></div>';
+$('tiles').innerHTML=all.map((r,i)=>`<i style="--n:${i%20}"></i>`).join('');
+$('lines').innerHTML=Array.from({length:40},(_,i)=>`<i style="--n:${i}"></i>`).join('');
+/* Swaps text in place: the old line leaves, then the new one arrives */
+function swap(el,html){
+ if(el.dataset.now===html)return;const first=el.dataset.now===undefined;el.dataset.now=html;
+ el.getAnimations().forEach(a=>a.cancel());
+ if(first||still){el.innerHTML=html;return}
+ el.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-6px)'}],{duration:130,easing:'ease-in',fill:'forwards'}).onfinish=e=>{
+  el.innerHTML=el.dataset.now;e.target.cancel();
+  el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.7,.2,1)'})};
+}
 function drawFinder(move){
- const faces=[...$('cube').children],a=st.fa;
- qs3.forEach((q,i)=>{faces[i].innerHTML=`<h3 tabindex="-1">${q.q}</h3><div class="ans">${q.o.map(([t,d],j)=>`<button type="button" data-a="${i}-${j}" aria-pressed="${a[q.k]===j}"><strong>${t}</strong><span>${d}</span></button>`).join('')}</div>${i?'<button class="back" type="button" data-f="'+(i-1)+'">Back</button>':''}`});
- /* Until all three are answered, the result shows an example */
- const ready=qs3.every(q=>a[q.k]!==undefined);
- {const a={svc:0,app:0,vol:0,...st.fa},e=examples[a.svc],z=sizes[a.vol];
- faces[3].innerHTML=`<h3 tabindex="-1">${ready?'Here’s what you’d get':'An example plan'}</h3><div class="plan"><div class="msg">${message(a)}</div><dl><div><dt>Start with</dt><dd class="big">${z.n}</dd><dd>${z.cost}${a.vol===3?' after we agree the volume':''}</dd></div><div><dt>I’d look for</dt><dd>${['Offers that may get lost in the booking journey','Branches with their own location pages','Listings that point to a task you solve','Public evidence that fits your niche'][a.svc]}</dd></div>${e?`<div><dt>Example company</dt><dd>${e.name}, ${e.city}</dd></div><div><dt>Read more</dt><dd><a href="/${['web-development','seo','saas'][a.svc]}.html">${e.tab} research</a></dd></div>`:''}</dl></div><div class="acts">${ready?'<button class="btn" type="button" data-use>Use this plan</button><button class="back" type="button" data-f="0">Change my answers</button>':`<button class="btn" type="button" data-f="${qs3.findIndex(q=>a[q.k]===undefined)}">Answer to make it yours</button>`}</div>`}
- faces.forEach((f,i)=>f.inert=i!==st.fs);
+ const a=st.fa,ready=qs3.every(q=>a[q.k]!==undefined),p={svc:0,app:0,vol:0,...a},e=examples[p.svc],z=sizes[p.vol],panes=[...$('ask').children];
+ panes.forEach((x,i)=>{x.classList.toggle('on',i===st.fs);x.classList.toggle('past',i<st.fs);x.inert=i!==st.fs});
+ qs3.forEach((q,i)=>panes[i].querySelectorAll('[data-a]').forEach((b,n)=>b.setAttribute('aria-pressed',a[q.k]===n)));
+ const end=panes[3];end.querySelector('h3').textContent=ready?'Here’s what you’d get':'This is an example plan';
+ end.querySelector('p').textContent=ready?'I’ll start with this and adjust it when I read your brief.':'Answer the three questions and it becomes yours.';
+ end.querySelector('.acts').innerHTML=ready?'<button class="btn" type="button" data-use>Use this plan</button><button class="back" type="button" data-f="0">Change my answers</button>':`<button class="btn" type="button" data-f="${qs3.findIndex(q=>a[q.k]===undefined)}">Answer to make it yours</button>`;
+ const market=sets[p.svc],hit=all.filter(r=>r.set===market),lead=e?all.findIndex(r=>r.set===market):-1;
+ [...$('tiles').children].forEach((t,i)=>t.className=i===lead?'lead':all[i].set===market?'hit':'');
+ [...$('lines').children].forEach((t,i)=>t.className=i<z.c?'f':'');$('lines').classList.toggle('repeat',p.vol===3);
+ maker.forEach((s,i)=>{s.classList.toggle('known',a[qs3[i].k]!==undefined);s.classList.toggle('reached',i<=st.fs);s.classList.toggle('now',i===st.fs);s.classList.toggle('fresh-part',st.fs>2||i===Math.max(0,st.fs-1))});
+ $('draft').style.setProperty('--at',Math.min(st.fs,2)/2);
+ swap($('outA'),e?`<b>${hit.length} of ${all.length} examples fit</b><span>I’d start with ${e.name}, ${e.city}. ${['It promotes a direct rate','It has its own location page','Its listing names one clear task'][p.svc]}.</span>`:'<b>No example yet</b><span>I’d check that public evidence exists for your niche before quoting.</span>');
+ swap($('outB'),`<div class="msg">${message(p)}</div>`);
+ swap($('outC'),`<b>${z.n}</b><span>${['Free, so you can judge the research first','$75, one market, agreed in writing first','$200, one market, agreed in writing first','Quoted once we agree the volume'][p.vol]}. Each row has a source and a question.</span>`);
  $('sofar').innerHTML=qs3.map((q,i)=>{const n=a[q.k];return `<li class="${n===undefined?'':'done'}"><button type="button" data-f="${i}" ${n===undefined&&i>st.fs?'disabled':''}><span>${q.label}</span><strong>${n===undefined?'':q.o[n][0]}</strong><i></i></button></li>`}).join('');
- {const c=$('cube');if(c.classList.contains('flat')&&move){c.classList.add('snap');c.classList.remove('flat');void c.offsetWidth;c.classList.remove('snap')}c.style.setProperty('--turn',st.fs);fit();clearTimeout(settle);settle=setTimeout(()=>{c.classList.add('snap','flat');void c.offsetWidth;c.classList.remove('snap')},move&&!calm?1000:0)}
- if(move===true)faces[st.fs].querySelector('h3')?.focus({preventScroll:true});
+ if(move===true)panes[st.fs].querySelector('h3').focus({preventScroll:true});
 }
-function fit(){
- const w=$('scene').clientWidth,cube=$('cube'),f=cube.children[st.fs];$('scene').style.setProperty('--w',w+'px');
- cube.style.height='0px';const tall=finderHold.on?Math.max(...[...cube.children].map(x=>x.scrollHeight)):f.scrollHeight,h=Math.max(w>560?500:440,tall);cube.style.height=h+'px';
-}
-let lastW=0;const boxed=new ResizeObserver(()=>{const w=$('scene').clientWidth;if(w!==lastW){lastW=w;fit()}});boxed.observe($('scene'));
-document.fonts?.ready.then(fit);
 function answer(i,j){
- st.fa[qs3[i].k]=j;if(i===0&&j<3){if(j!==st.ex)choose(j);st.set=Object.keys(sets)[j];st.open=false;$('find').value='';drawRows()}
+ st.fa[qs3[i].k]=j;if(i===0&&j<3){if(j!==st.ex)choose(j);st.set=sets[j];st.open=false;clearFilters();drawRows()}
  const next=qs3.findIndex(q=>st.fa[q.k]===undefined);st.fs=next<0?3:next;drawFinder(true);finderHold.sync(st.fs);
 }
+/* Marks the part of the page that a choice just changed */
+function bump(x){x.classList.remove('bump');void x.offsetWidth;x.classList.add('bump')}
 function usePlan(){
  const a=st.fa;st.plan=true;st.size=a.vol;$('service').value=formSvc[a.svc];$('approach').value=qs3[1].o[a.app][0];
  drawSize();drawCta();$('brief').scrollIntoView();$('market').focus({preventScroll:true});drawTips();bump($('live'));
@@ -339,7 +289,7 @@ const drawCta=()=>$('cta').textContent=st.plan?'Send my plan':'Start a brief';
 
 /* The account story advances as you scroll, where the screen has room */
 const story=$('about');let pinned=false;
-function pin(){pinned=!calm&&innerWidth>980&&innerHeight>=780;story.classList.toggle('pin',pinned);finderHold.place(!calm);deckHold.place(!calm&&!listed());fit();onScroll()}
+function pin(){pinned=!calm&&innerWidth>980&&innerHeight>=780;story.classList.toggle('pin',pinned);finderHold.place(!calm);deckHold.place(!calm&&!listed());onScroll()}
 function onScroll(){
  finderHold.update();deckHold.update();
  if(!pinned)return;const b=story.getBoundingClientRect();if(b.top>innerHeight||b.bottom<0)return;
@@ -349,83 +299,111 @@ function onScroll(){
 function setStep(n){$('stage').style.setProperty('--dir',n<st.step?-1:1);st.step=n;drawStage()}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',pin);
 
-/* A picked company flies to the shortlist */
-function fly(box){
- if(still)return;const a=box.getBoundingClientRect(),b=$('count').getBoundingClientRect();if(b.top<60||b.bottom>innerHeight)return;
- const d=document.createElement('div');d.className='fly';d.style.left=a.left+'px';d.style.top=a.top-14+'px';document.body.append(d);
- const x=b.left-a.left,y=b.top-a.top;
- d.animate([{transform:'perspective(600px) scale(.4)'},{transform:`perspective(600px) translate(${x*.5}px,${y*.5-90}px) rotateY(200deg) rotateZ(14deg) scale(1.5)`,offset:.5},{transform:`perspective(600px) translate(${x}px,${y}px) rotateY(360deg) scale(.7)`}],{duration:750,easing:'cubic-bezier(.4,0,.3,1)'}).onfinish=()=>{d.remove();const s=document.querySelector('.short');s.classList.remove('bump');void s.offsetWidth;s.classList.add('bump')};
-}
 $('still').textContent=still?'Play motion':'Pause motion';
-$('still').onclick=()=>{still=!still;$('still').textContent=still?'Play motion':'Pause motion';globe.kick()};
+$('still').onclick=()=>{still=!still;if(still){pos=aim;paint()}document.dispatchEvent(new CustomEvent('stillness',{detail:still}));$('still').textContent=still?'Play motion':'Pause motion';globe.kick()};
 
 function choose(i){st.ex=i;drawExample()}
 
+const matches=()=>{
+ const q=$('find').value.trim().toLowerCase();
+ return all.filter(r=>q||r.set===st.set).filter(r=>!q||[r.name,r.domain,r.city,r.type,r.sig,r.act,r.role,r.set].join(' ').toLowerCase().includes(q))
+  .filter(r=>(!st.place||r.city===st.place)&&(!st.signal||r.type===st.signal)&&(!st.trait||r.traits.includes(st.trait)));
+};
+function drawFilters(){
+ const base=$('find').value.trim()?all:all.filter(r=>r.set===st.set),opts=(k,none)=>{const c={};base.forEach(r=>c[r[k]]=(c[r[k]]||0)+1);return `<option value="">${none}</option>`+Object.keys(c).sort().map(x=>`<option value="${x}">${x} (${c[x]})</option>`).join('')};
+ $('place').innerHTML=opts('city','All cities');$('place').value=st.place||'';$('signal').innerHTML=opts('type','All signals');$('signal').value=st.signal||'';
+ $('traits').innerHTML=Object.entries(traitNames).map(([k,t])=>[k,t,base.filter(r=>r.traits.includes(k)).length]).filter(x=>x[2]).map(([k,t,n])=>`<button type="button" data-trait="${k}" aria-pressed="${st.trait===k}">${t} <b>${n}</b></button>`).join('');
+}
 function drawRows(){
- const q=$('find').value.trim().toLowerCase(),names=Object.keys(sets);
- $('sets').innerHTML=seg(names,q?-1:names.indexOf(st.set),'s');
- const hit=q?all.filter(r=>[r.name,r.sig,r.act,r.set].join(' ').toLowerCase().includes(q)):all.filter(r=>r.set===st.set);
+ const q=$('find').value.trim();
+ $('sets').innerHTML=seg(sets,q?-1:sets.indexOf(st.set),'s');drawFilters();
+ const hit=matches();
  $('rows').innerHTML=(st.open?hit:hit.slice(0,8)).map(r=>{const i=all.indexOf(r),on=st.picks.includes(i);
-  return `<li class="${on?'on':''}"><div class="row"><input type="checkbox" id="p${i}" data-p="${i}" ${on?'checked':''}><label for="p${i}">${r.name}<span>${r.sig}</span></label><span class="do">${r.act}</span><a href="${r.src}" aria-label="Source for ${r.name}">Source</a></div></li>`}).join('')
-  ||'<li class="empty">No examples match. Try a city, a company or a signal such as “parking”.</li>';
+  return `<li class="${on?'on':''}"><div class="row"><input type="checkbox" id="p${i}" data-p="${i}" ${on?'checked':''}><label for="p${i}">${r.name}<span>${r.city}. ${r.sig}</span></label><button class="open" type="button" data-open="${i}" aria-label="Research on ${r.name}">Research</button><span class="do">${r.act}</span></div></li>`}).join('')
+  ||'<li class="empty">No examples match. Clear a filter, or try a city or a signal such as “parking”.</li>';
  const many=hit.length>8;$('more').style.display=many?'':'none';$('more').textContent=st.open?'Show fewer':`Show all ${hit.length}`;
  drawDeck();drawView();
 }
-/* Company deck: swipe, buttons or arrow keys */
-const tones=['#f47b2a','#cbb2f2','#ffe353','#3d2150'];
-const inSet=()=>all.filter(r=>r.set===st.set),at=()=>st.seen[st.set]||0;
-function card(r,d){
- const k=Object.keys(sets).indexOf(r.set),el=document.createElement('article');el.className='co';el.dataset.r=all.indexOf(r);el.style.setProperty('--d',d);el.style.setProperty('--tone',tones[(all.indexOf(r)+k)%4]);
- el.innerHTML=`<div class="txt"><h3${r.name.length>22?' class="long"':''}>${r.name.replace(/\./,'<wbr>.')}</h3><dl><div><dt>Public signal</dt><dd><span class="sigline">${r.sig}</span></dd></div><div><dt>What I’d investigate</dt><dd>${r.act}</dd></div></dl><a href="${r.src}" draggable="false">${r.src===YC?'See the Y Combinator list':'Check the source'}</a></div><div class="art"><svg viewBox="0 0 360 292" aria-hidden="true">${pages[k]}</svg></div><span class="tag yes" aria-hidden="true">Keep</span><span class="tag no" aria-hidden="true">Skip</span>`;
- el.inert=d>0;swipe(el);return el;
+/* The full research on one company */
+function dossier(i){
+ const r=all[i],on=st.picks.includes(i);
+ $('dossier').innerHTML=`<button class="shut" type="button" data-shut aria-label="Close">×</button><p class="kind">${r.type}, ${r.city}</p><h3 id="dosname">${r.name}</h3><p class="dom">${r.domain}</p>
+ <div class="cols"><section><h4>On their public page</h4><p class="sigp"><mark>${r.sig}</mark></p><dl>${r.facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><p class="fresh ${r.checked?'':'old'}">${r.checked?'Page opened 23 December 2026':'The page didn’t open on 23 December 2026. Check it before you use this.'}</p><a href="${r.src}" target="_blank" rel="noopener noreferrer">${r.set==='US SaaS'?'See the Y Combinator list':'Check the source'}</a></section>
+ <section><h4>How I’d use it</h4><dl><div><dt>Why it’s worth a look</dt><dd>${r.why}</dd></div><div><dt>What I’d investigate</dt><dd>${r.act}</dd></div><div><dt>Who to ask for</dt><dd>${r.role}</dd></div><div><dt>Confirm first</dt><dd>${r.confirm}</dd></div></dl></section></div>
+ <blockquote>${r.ask}</blockquote><div class="acts"><button class="btn" type="button" data-hold="${i}">${on?'Remove from shortlist':'Keep this company'}</button><button class="btn quiet" type="button" data-say="${i}">Copy question</button></div>`;
+ if(!$('dossier').open)$('dossier').showModal();
+}
+$('dossier').onclick=e=>{if(e.target===$('dossier'))$('dossier').close()};
+function toggle(i,on){st.picks=on?[...new Set([...st.picks,i])]:st.picks.filter(x=>x!==i);const l=$('rows').querySelector(`[data-p="${i}"]`);if(l){l.checked=on;l.closest('li').classList.toggle('on',on)}drawPicks();marks();if(on&&!still)bump(document.querySelector('.short'))}
+
+/* Company cards. Scrolling sets a position between cards, and every card's place follows from that one number.
+   The next card rises over the current one, which settles back. Nothing runs on a timer, so it can't skip. */
+const tones=['#f47b2a','#cbb2f2','#ffe353','#d9c6f7'];
+const featured=()=>{ // eight per market, taking each kind of signal in turn
+ const groups={};all.filter(r=>r.set===st.set&&r.checked).forEach(r=>(groups[r.type]=groups[r.type]||[]).push(r));
+ const g=Object.values(groups),out=[];for(let n=0;out.length<8&&n<20;n++)for(const x of g)if(x[n]&&out.length<8)out.push(x[n]);return out;
+};
+let pos=0,aim=0,frame=0,before=0,shown=-1;
+const at=()=>Math.round(aim);
+function card(r,n){
+ const i=all.indexOf(r),el=document.createElement('article');el.className='co';el.dataset.r=i;el.style.setProperty('--tone',tones[n%4]);el.style.zIndex=n+1;
+ el.innerHTML=`<div class="txt"><p class="kind">${r.type}, ${r.city}</p><h3>${r.name}</h3><p class="sigp"><span class="sigline">${r.sig}</span></p><blockquote>${r.ask}</blockquote><button class="open" type="button" data-open="${i}">See the full research</button></div><div class="side"><dl>${[...r.facts,['Ask for',r.role]].slice(0,4).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div><span class="kept" aria-hidden="true">On your shortlist</span><i class="shade"></i>`;
+ swipe(el);return el;
 }
 function drawDeck(){
- const l=inSet(),n=at();$('deck').replaceChildren(...l.slice(n,n+3).map((r,d)=>card(r,d)));deckEnd();
+ const l=featured();$('deck').replaceChildren(...l.map(card));
+ const c=document.createElement('article');c.className='co done-card';c.style.zIndex=l.length+1;$('deck').append(c);
+ shown=-1;pos=aim=Math.min(l.length,st.seen[st.set]||0);paint();
 }
-function deckEnd(){
- const l=inSet(),n=at(),end=n>=l.length,names=Object.keys(sets),next=names.find(x=>x!==st.set&&(st.seen[x]||0)<all.filter(r=>r.set===x).length);
- $('where').textContent=end?'':`${n+1} of ${l.length}`;$('undo').disabled=!n;$('undo').style.opacity=n?1:.35;$('yes').style.visibility=$('no').style.visibility=end?'hidden':'';
- if(end&&!$('deck').querySelector('.done-card')){const c=document.createElement('div');c.className='done-card';const k=l.filter(r=>st.picks.includes(all.indexOf(r))).length;
-  c.innerHTML=`<h3>${k?`You kept ${k} of ${l.length}`:'None of these fit?'}</h3><p>${k?'That tells me a lot about your ideal client.':'That’s useful too. Tell me what was missing in your brief.'}</p><div class="acts" style="margin:0"><a class="btn" href="#brief">Add to my brief</a>${next?`<button class="btn quiet" type="button" data-s="${names.indexOf(next)}">See ${next}</button>`:''}</div>`;$('deck').prepend(c)}
+function marks(){
+ const l=featured(),els=[...$('deck').children],n=at(),r=l[n],i=r?all.indexOf(r):-1,on=st.picks.includes(i);
+ els.forEach(e=>e.classList.toggle('on',st.picks.includes(+e.dataset.r)));
+ $('yes').textContent=on?'Remove':'Keep';$('yes').setAttribute('aria-pressed',on);
+ const k=l.filter(x=>st.picks.includes(all.indexOf(x))).length,next=sets[(sets.indexOf(st.set)+1)%sets.length],end=els.at(-1);
+ end.innerHTML=`<h3>${k?`You kept ${k} of ${l.length}`:'None of these fit?'}</h3><p>${k?'That tells me a lot about your ideal client.':'That’s useful too. Tell me what was missing in your brief.'}</p><div class="acts"><a class="btn" href="#brief">Add to my brief</a><button class="btn quiet" type="button" data-s="${sets.indexOf(next)}">See ${next}</button></div><i class="shade"></i>`;
 }
-/* Scrolling moves through the cards without judging them */
-function browse(n){
- const d=n-at();if(!d)return;if(d===1)return judge(null);
- st.seen[st.set]=n;drawDeck();
- if(d===-1&&!still)$('deck').querySelector('.co')?.animate([{transform:'translate3d(0,-60%,40px) rotate(-4deg)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'ease-out'});
+function paint(){
+ const els=[...$('deck').children],last=els.length-1;
+ els.forEach((e,i)=>{
+  const o=i-pos,d=Math.max(0,-o),near=o<1&&d<3.2;
+  e.style.visibility=near?'visible':'hidden';if(!near)return;
+  e.style.transform=`translate3d(var(--x,0px),${o>0?(o*103).toFixed(3)+'%':(-Math.min(d,3)*15).toFixed(2)+'px'},0) scale(${(1-Math.min(d,3)*.035).toFixed(4)})`;
+  e.style.opacity=d>2?Math.max(0,3-d):1;
+  e.style.setProperty('--shade',Math.min(.3,d*.16).toFixed(3));e.style.setProperty('--late',(Math.max(0,o)*46).toFixed(1)+'px');
+ });
+ const n=Math.max(0,Math.min(last,Math.round(pos)));
+ if(n!==shown){shown=n;st.seen[st.set]=n;els.forEach((e,i)=>e.inert=i!==n);const end=n===last;$('where').textContent=end?'':`${n+1} of ${last}`;$('undo').disabled=!n;$('yes').style.visibility=$('no').style.visibility=end?'hidden':'';marks()}
 }
+function run(now){
+ frame=0;const dt=Math.min(.05,(now-before)/1000||.016);before=now;
+ pos+=(aim-pos)*(1-Math.exp(-dt*11));if(Math.abs(aim-pos)<.0008)pos=aim;paint();
+ if(pos!==aim)frame=requestAnimationFrame(run);
+}
+function head(to){aim=to;if(still){pos=aim;paint()}else if(pos!==aim&&!frame){before=performance.now();frame=requestAnimationFrame(run)}}
+/* Each card rests for the first part of its scroll, then eases into the next */
+function glide(t){const last=featured().length;if(t>=last)return head(last);const k=Math.floor(t),f=Math.max(0,(t-k-.34)/.66);head(k+f*f*(3-2*f))}
+function step(d){const n=Math.max(0,Math.min(featured().length,at()+d));if(deckHold.on)deckHold.sync(n);if(!deckHold.on||!deckHold.inside())head(n)}
 function judge(keep){
- const el=$('deck').querySelector('.co:not([inert])');if(!el)return;const i=+el.dataset.r;
- el.inert=true;el.classList.add('drag');
- if(keep&&!st.picks.includes(i))st.picks.push(i);
- st.seen[st.set]=at()+1;
- const a=el.getBoundingClientRect(),b=$('count').getBoundingClientRect(),near=keep&&b.top>60&&b.bottom<innerHeight,from=getComputedStyle(el).transform;
- if(keep!==null)el.querySelector(keep?'.yes':'.no').style.opacity=1;
- const to=near?`translate3d(${b.left+b.width/2-a.left-a.width/2}px,${b.top-a.top-a.height/2}px,0) rotateY(200deg) rotate(8deg) scale(.07)`:keep===null?'translate3d(0,-60%,40px) rotate(-4deg)':`translate3d(${keep?115:-115}%,-30px,60px) rotateY(${keep?50:-50}deg) rotate(${keep?14:-14}deg)`;
- const done=()=>{el.remove();drawPicks();if(keep&&near&&!still)bump(document.querySelector('.short'))};
- if(still)done();else{el.style.zIndex=12;el.animate([{transform:from==='none'?'translate3d(0,0,0)':from,opacity:1},{transform:to,opacity:near?1:0}],{duration:near?620:keep===null?300:420,easing:'cubic-bezier(.45,0,.4,1)',fill:'forwards'}).onfinish=done}
- [...$('deck').querySelectorAll('.co')].filter(x=>x!==el&&x.dataset.r!==undefined&&+x.dataset.r>i).forEach((x,d)=>{x.style.setProperty('--d',d);x.inert=d>0});
- const nx=inSet()[at()+2];if(nx){const c=card(nx,3);$('deck').append(c);void c.offsetWidth;c.style.setProperty('--d',2)}
- const L=$('rows').querySelector(`[data-p="${i}"]`);if(L&&keep){L.checked=true;L.closest('li').classList.add('on')}
- deckEnd();if(keep!==null)deckHold.sync(at());
+ const r=featured()[at()];if(!r)return;const i=all.indexOf(r);
+ if(!keep)return step(1);
+ const on=!st.picks.includes(i);toggle(i,on);if(on){const n=at();setTimeout(()=>{if(at()===n)step(1)},still?0:420)}
 }
-function bump(x){x.classList.remove('bump');void x.offsetWidth;x.classList.add('bump')}
 function swipe(el){
- let p=null;const set=x=>{el.style.setProperty('--x',x+'px');el.style.setProperty('--r',x*.035+'deg');el.querySelector('.yes').style.opacity=Math.max(0,Math.min(1,x/90));el.querySelector('.no').style.opacity=Math.max(0,Math.min(1,-x/90))};
- el.onpointerdown=e=>{if(e.button===0&&!el.inert)p={x:e.clientX,go:false}};
- el.onpointermove=e=>{if(!p)return;const x=e.clientX-p.x;if(!p.go&&Math.abs(x)>7){p.go=true;el.setPointerCapture(e.pointerId);el.classList.add('drag')}if(p.go)set(x)};
- el.onpointerup=e=>{if(!p)return;const x=e.clientX-p.x,go=p.go;p=null;if(!go)return;if(Math.abs(x)>100)judge(x>0);else{el.classList.remove('drag');set(0)}};
- el.onpointercancel=()=>{p=null;el.classList.remove('drag');set(0)};
+ let p=null;const end=()=>{p=null;el.classList.remove('drag');el.style.setProperty('--x','0px')};
+ el.onpointerdown=e=>{if(e.button===0&&!el.inert&&!e.target.closest('button,a'))p={x:e.clientX,go:false}};
+ el.onpointermove=e=>{if(!p)return;const x=e.clientX-p.x;if(!p.go&&Math.abs(x)>8){p.go=true;el.setPointerCapture(e.pointerId);el.classList.add('drag')}if(p.go)el.style.setProperty('--x',(Math.sign(x)*80*(1-Math.exp(-Math.abs(x)/160))).toFixed(1)+'px')};
+ el.onpointerup=e=>{if(!p)return;const x=e.clientX-p.x,go=p.go;end();if(go&&Math.abs(x)>90){if(x>0&&!st.picks.includes(+el.dataset.r))judge(true);else step(1)}};
+ el.onpointercancel=end;
 }
 function drawView(){
  const list=listed(),change=!calm&&deckHold.on===list,held=change&&(list?deckHold.inside():$('research').getBoundingClientRect().top<0);$('deckbox').hidden=list;$('rows').hidden=!list;if(!list)$('more').style.display='none';
- $('view').textContent=list?'See as cards':'See as a list';
+ $('narrow').hidden=!list;$('view').textContent=list?'See as cards':'Filter the full list';
  if(change){deckHold.place(!list);if(held)list?$('research').scrollIntoView({behavior:'instant'}):deckHold.sync(at())}
 }
 $('yes').onclick=()=>judge(true);$('no').onclick=()=>judge(false);
-$('undo').onclick=()=>{const n=at();if(!n)return;const i=all.indexOf(inSet()[n-1]);st.seen[st.set]=n-1;st.picks=st.picks.filter(x=>x!==i);drawRows();drawPicks();deckHold.sync(at())};
-$('deck').onkeydown=e=>{if(e.target!==$('deck'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();judge(e.key==='ArrowRight')}};
-$('view').onclick=()=>{const cards=st.view==='list'||$('find').value;st.view=cards?'deck':'list';$('find').value='';drawRows()};
+$('undo').onclick=()=>step(-1);
+$('deck').onkeydown=e=>{if(e.target!==$('deck'))return;const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();step(d)}else if(e.key==='Enter'){e.preventDefault();judge(true)}};
+$('view').onclick=()=>{const cards=st.view==='list'||$('find').value;st.view=cards?'deck':'list';clearFilters();st.open=false;drawRows()};
 
 /* Suggestions that fill the brief */
 const tips=[['Independent hotels in London','a direct booking offer on their own site. No chain hotels'],['Multi-location dental clinics in Australia','a separate page for each clinic location'],['US software companies hiring customer success leads','a recent role that mentions onboarding. No closed positions']];
@@ -439,13 +417,8 @@ function drawPicks(){
  $('listmore').hidden=n<=4;$('listmore').textContent=morePicks?'Show fewer':`Show all ${n}`;
  $('csv').style.display=$('use').style.display=n?'':'none';$('csv').textContent='Copy as CSV';drawBrief();
 }
-$('wall').innerHTML=Array.from({length:40},(_,i)=>`<i style="--n:${i}"></i>`).join('');
-function drawSize(){
- $('opts').innerHTML=sizes.map((s,i)=>`<button type="button" data-z="${i}" aria-pressed="${i===st.size}"><strong>${s.n}</strong><em style="font-style:normal">${s.cost}</em></button>`).join('');
- [...$('wall').children].forEach((t,i)=>t.className=i<sizes[st.size].c?'f':'');
- $('incl').textContent=sizes[st.size].incl;$('go').textContent=sizes[st.size].go;$('kind').value=st.size;drawBrief();
-}
-const topics=['Start','Research','Pricing','Delivery'];
+function drawSize(){$('kind').value=st.size;drawBrief()}
+const topics=['Start','Research','Delivery'];
 function drawFaq(){
  const q=$('fq').value.trim().toLowerCase();
  $('topics').innerHTML=seg(['Getting started',...topics.slice(1)],q?-1:topics.indexOf(st.topic),'t');
@@ -460,26 +433,31 @@ function drawBrief(){
 }
 
 addEventListener('click',async e=>{
- const b=e.target.closest('button,a');if(!b)return;const d=b.dataset,box=b.closest('.seg,.opts,.steps');
+ const b=e.target.closest('button,a');if(!b)return;const d=b.dataset,box=b.closest('.seg,.steps');
  if(d.i){choose(+d.i);focus(box,`[data-i="${d.i}"]`)}
  if(d.n){if(pinned){const b=story.getBoundingClientRect();scrollTo({top:scrollY+b.top+(b.height-innerHeight)*(+d.n+.5)/4})}else setStep(+d.n);focus($('steps'),`[data-n="${d.n}"]`)}
  if(d.a)answer(...d.a.split('-').map(Number));
  if(d.f){st.fs=+d.f;drawFinder(true);finderHold.sync(st.fs)}
  if('use' in d)usePlan();
- if(d.s){st.set=Object.keys(sets)[d.s];st.open=false;if(deckHold.on||at()>=inSet().length)st.seen[st.set]=0;$('find').value='';drawRows();deckHold.sync(at());if(box)focus(box,`[data-s="${d.s}"]`);else $('deck').focus({preventScroll:true})}
+ if(d.s){st.set=sets[d.s];st.open=false;st.seen[st.set]=0;clearFilters();drawRows();deckHold.sync(0);if(box)focus(box,`[data-s="${d.s}"]`);else $('deck').focus({preventScroll:true})}
  if(d.t){st.topic=topics[d.t];$('fq').value='';moreQs=false;drawFaq();focus(box,`[data-t="${d.t}"]`)}
- if(d.z){st.size=+d.z;drawSize();focus(box,`[data-z="${d.z}"]`)}
  if(d.size){st.size=0;drawSize()}
  if(d.x){st.picks=st.picks.filter(x=>x!==+d.x);drawRows();drawPicks()}
+ if(d.open)dossier(+d.open);
+ if('shut' in d)$('dossier').close();
+ if(d.hold){toggle(+d.hold,!st.picks.includes(+d.hold));$('dossier').close()}
+ if(d.say)copy(all[d.say].ask,b);
+ if(d.trait){st.trait=st.trait===d.trait?'':d.trait;st.open=false;drawRows();focus($('traits'),`[data-trait="${d.trait}"]`)}
  if('copy' in d)copy(examples[st.ex].ask,b);
 });
 async function copy(t,b){try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy was blocked'}}
-$('find').oninput=()=>{st.open=false;drawRows()};$('fq').oninput=()=>{moreQs=false;drawFaq()};
+$('find').oninput=()=>{st.open=false;st.place=st.signal=st.trait='';drawRows()};
+for(const k of ['place','signal'])$(k).onchange=()=>{st[k]=$(k).value;st.open=false;drawRows()};$('fq').oninput=()=>{moreQs=false;drawFaq()};
 $('qmore').onclick=()=>{moreQs=!moreQs;grow($('qs'),drawFaq)};
 $('listmore').onclick=()=>{morePicks=!morePicks;grow($('list'),drawPicks)};
 $('more').onclick=()=>{st.open=!st.open;grow($('rows'),drawRows);if(!st.open&&$('rows').getBoundingClientRect().top<0)$('research').scrollIntoView()};
-$('rows').onchange=e=>{const i=+e.target.dataset.p;st.picks=e.target.checked?[...st.picks,i]:st.picks.filter(x=>x!==i);e.target.closest('li').classList.toggle('on',e.target.checked);if(e.target.checked)fly(e.target);drawPicks()};
-$('csv').onclick=()=>{const c=v=>`"${v.replace(/"/g,'""')}"`;copy([['Company','Public signal','What to investigate','Source'],...st.picks.map(i=>[all[i].name,all[i].sig,all[i].act,all[i].src])].map(r=>r.map(c).join(',')).join('\r\n'),$('csv'))};
+$('rows').onchange=e=>toggle(+e.target.dataset.p,e.target.checked);
+$('csv').onclick=()=>copy(prospectCsv(st.picks.map(i=>all[i])),$('csv'));
 $('kind').onchange=()=>{st.size=+$('kind').value;drawSize()};
 $('form').oninput=()=>{drawBrief();drawTips()};
 $('kind').innerHTML=sizes.map((s,i)=>`<option value="${i}">${s.kind}</option>`).join('');
@@ -490,9 +468,11 @@ const start=d=>{Object.assign(st,d||{});for(const k of fields)if(st.f[k])val(k,s
 const q=new URLSearchParams(location.search),keys=['web-development','seo','saas'],pick=k=>keys.indexOf(q.get(k));
 const from={};
 if(pick('project')>=0)from.ex=pick('project');
-if(pick('collection')>=0)from.set=Object.keys(sets)[pick('collection')];
+if(pick('collection')>=0)from.set=sets[pick('collection')];
 if(['15','40'].includes(q.get('pilot')))from.size=q.get('pilot')==='15'?1:2;
-if(pick('service')>=0){const i=pick('service');from.ex=i;from.f={service:formSvc[i],market:tips[i][0],criteria:tips[i][1]}}
+if(q.get('plan')==='monthly')from.size=3;
+if(q.get('plan')==='call')from.f={call:true};
+if(pick('service')>=0){const i=pick('service');from.ex=i;from.f={...from.f,service:formSvc[i],market:tips[i][0],criteria:tips[i][1]}}
 try{ // selections carried over from a service page demo
  const d=JSON.parse(sessionStorage.getItem('meridian-demo')||'null');sessionStorage.removeItem('meridian-demo');
  if(d&&d.key===q.get('service')&&d.expires>Date.now()&&typeof d.market==='string'&&typeof d.criteria==='string')Object.assign(from.f,{market:d.market.slice(0,120),criteria:d.criteria.slice(0,480)});

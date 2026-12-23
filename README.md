@@ -28,3 +28,5 @@ The initial separation does not deploy anything. The repository has no remote or
 Run npm test for build and integration endpoint checks. See TEST-RESULTS.md for the completed local browser checks.
 
 Public project domain: https://meridianlead.vercel.app (added to the existing release without deploying new code). Previous address remains available.
+
+Pricing lives in public/pricing.html; the homepage only shows a summary, so update prices in both. Client reviews go in the list at the top of public/reviews.js; empty slots show as labelled placeholders.
