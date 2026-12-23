@@ -30,7 +30,7 @@ function values(){
   market:text('market'),criteria:criteria(call),service:$('service').value,language:'English',
   time:call&&slot?new Date(slot).toISOString()+' '+zone:'',
   packageSize:call?'':['','15','40',''][size],
-  source:('vercel-'+(new URLSearchParams(location.search).get('utm_source')||'direct')).replace(/[^a-z0-9_-]/ig,'').slice(0,40)
+  source:('vercel-'+meridianChannel()).replace(/[^a-z0-9_-]/ig,'').slice(0,40)
  };
 }
 /* Returns the first field that needs attention, with what to do about it */

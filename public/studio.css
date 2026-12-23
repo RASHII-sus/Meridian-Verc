@@ -634,3 +634,13 @@ select:focus-visible{outline:none;box-shadow:0 0 0 3px #ff993e44;border-color:#d
 header .bar .wordmark{gap:.36em;font-size:clamp(28px,2.1vw,34px);letter-spacing:-.05em}
 header .bar .wordmark::before{content:"";width:1.24em;height:1.24em;flex:none;background:url(/mark.svg) center/contain no-repeat}
 @media(max-width:760px){.serviceLayout{grid-template-columns:minmax(0,1fr)}header .bar .wordmark{font-size:23px}}
+
+/* Field guides */
+.copy table{width:100%;border-collapse:collapse;margin:22px 0 26px;font-size:16px;line-height:1.5}
+.copy :is(th,td){text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid #dfe3ea}
+.copy thead th{font-weight:650}
+.copy :is(ul,ol){padding-left:1.3em;margin:14px 0 22px}
+.copy li{margin:8px 0;padding-left:4px}
+.copy blockquote{margin:22px 0;padding:4px 0 4px 24px;border-left:3px solid #f58634}
+.copy p.byline.byline{font-size:15px;line-height:1.5;margin-bottom:26px}
+@media(max-width:520px){.copy table{font-size:15px}.copy :is(th,td){padding-right:10px;overflow-wrap:anywhere}}
