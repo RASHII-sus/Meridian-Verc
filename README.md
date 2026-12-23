@@ -22,11 +22,11 @@ reference/templates preserves the older generation inputs. They may predate late
 ## Deployment — only after explicit approval
 This checkout is locally linked to the existing solo-575d/meridianleads project. Run npx vercel deploy --prod from THIS directory after building and testing. Do not create a new project. Production custom aliases should be checked after each deployment.
 
-The initial separation does not deploy anything. The repository has no remote or automatic deployment workflow. baseline.json records the starting public files.
+The initial separation does not deploy anything. The repository is Meridian-Verc on GitHub. Pushing does not deploy the site. baseline.json records the starting public files.
 
 ## Verification
 Run npm test for build and integration endpoint checks. See TEST-RESULTS.md for the completed local browser checks.
 
 Public project domain: https://meridianlead.vercel.app (added to the existing release without deploying new code).
 
-Pricing lives in public/pricing.html; the homepage only shows a summary, so update prices in both. Real client reviews go in the list at the top of public/reviews.js. Until there is one, the rows show research questions with sources. Never add invented reviews.
+Pricing lives in public/pricing.html; the homepage only shows a summary, so update prices in both. The list at the top of public/reviews.js holds sample testimonials, and the page says so. Replace them with real client reviews and then remove that note.
